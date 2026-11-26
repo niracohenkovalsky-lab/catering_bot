@@ -1,0 +1,25 @@
+# Secrets and real business data never go to GitHub
+.env
+.env.*
+!.env.example
+data/*
+!data/catalog.example.yaml
+evals/private/
+credentials*.json
+token*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

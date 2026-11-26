@@ -1,0 +1,32 @@
+# Reply wording (Hebrew). The owner can rewrite any line in their own style.
+# Placeholders in {braces} are filled only from the catalog / conversation.
+greet_new: "היי{name_part}, תודה שפנית ל{business}!"
+greet_returning: "היי{name_part}, שמחים לשמוע ממך שוב!"
+ask:
+  event_type: "לאיזה אירוע מדובר? (חתונה, בר/בת מצווה, ברית, קידוש, שבע ברכות, אירוסין...)"
+  kashrut: "האירוע בשרי או חלבי?"
+  meal_time: "האירוע בבוקר או בערב?"
+  style: "מה מעדיפים – {options}?"
+  guests: "כמה אורחים בערך?"
+  date: "מה התאריך של האירוע?"
+options:
+  meat: "בשרי"
+  dairy: "חלבי"
+  morning: "בוקר"
+  evening: "ערב"
+  shabbat: "שבת"
+  bar: "אירוע על בר"
+  buffet: "בופה"
+  served: "הגשה לשולחן"
+or: " או "
+menu_intro: "מצורף התפריט שלנו ל{event_label}:"
+media_intro: "וכמה תמונות מאירועים שלנו:"
+price: "המחיר בתפריט \"{title}\" הוא {price} ₪ למנה{min_part}."
+price_min: " (מינימום {min_guests} מנות)"
+acknowledge: "רשמתי, תודה!"
+handoff:
+  default: "{owner} יחזור אליך בהקדם עם כל הפרטים."
+  availability: "לגבי תאריכים פנויים – {owner} יבדוק ביומן ויחזור אליך בהקדם."
+  phone: "בשמחה, {owner} יחזור אליך בהקדם."
+  budget: "תודה ששיתפת! {owner} יחזור אליך עם אפשרויות שמתאימות לתקציב."
+  bot_question: "אני העוזר הדיגיטלי של {business}. אעביר את השיחה ל{owner}, והוא יחזור אליך בהקדם."

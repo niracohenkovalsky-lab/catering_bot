@@ -1,0 +1,94 @@
+# SYNTHETIC example catalog - safe to commit.
+# The real catalog lives in data/catalog.yaml (gitignored) and is edited by the business owner.
+# The bot can only say what is written here: menus, prices, FAQ answers, approved media.
+
+business:
+  name_he: "קייטרינג לדוגמה"
+  name_en: "Example Catering"
+  owner_name_he: "דני"
+  owner_name_en: "Danny"
+
+# Words that alone mark a message as a catering inquiry (funnel step 6).
+catering_keywords:
+  - קייטרינג
+  - קיטרינג
+  - תפריט
+  - תפריטים
+  - אירוע
+  - אורחים
+  - מנות
+  - הצעת מחיר
+  - catering
+  - menu
+  - event
+  - guests
+
+# Mail from these domains is never answered (banks, shops, services).
+automated_sender_domains:
+  - bank.example
+  - notifications.example
+
+tags:
+  # ---- event types (slug must match EventType) ----
+  - {slug: wedding, category: event, he: חתונה, en: wedding, synonyms: [חתונות, חופה, wedding]}
+  - {slug: bar_mitzvah, category: event, he: בר מצווה, en: bar mitzvah, synonyms: [בר מצוה, בר-מצווה, bar mitzva]}
+  - {slug: bat_mitzvah, category: event, he: בת מצווה, en: bat mitzvah, synonyms: [בת מצוה, bat mitzva]}
+  - {slug: brit, category: event, he: ברית, en: brit milah, synonyms: [ברית מילה, בריתה, bris]}
+  - {slug: kiddush, category: event, he: קידוש, en: kiddush, synonyms: [קידושא רבה]}
+  - {slug: sheva_brachot, category: event, he: שבע ברכות, en: sheva brachot, synonyms: [שבע-ברכות, sheva berachot]}
+  - {slug: engagement, category: event, he: אירוסין, en: engagement, synonyms: [ווארט, וורט, תנאים, lchaim]}
+  - {slug: shabbat, category: event, he: שבת, en: shabbat, synonyms: [שבת חתן, שבת עלייה, סעודות שבת, shabbos]}
+  # ---- dishes ----
+  - {slug: salmon, category: dish, he: סלמון, en: salmon, synonyms: [סלומון, דג סלמון]}
+  - {slug: fish, category: dish, he: דגים, en: fish, synonyms: [דג]}
+  - {slug: meat_dishes, category: dish, he: מנות בשר, en: meat dishes, synonyms: [בשר, בשרים, אסאדו, steak]}
+  - {slug: chicken, category: dish, he: עוף, en: chicken, synonyms: [פרגיות, שניצל]}
+  - {slug: salads, category: dish, he: סלטים, en: salads, synonyms: [סלט, salad]}
+  - {slug: desserts, category: dish, he: קינוחים, en: desserts, synonyms: [קינוח, עוגות, dessert]}
+  - {slug: chulent, category: dish, he: חמין, en: cholent, synonyms: [צולנט, צ'ולנט, טשולנט]}
+  # ---- table settings / style ----
+  - {slug: table_setting, category: setting, he: עריכת שולחן, en: table setting, synonyms: [עריכת שולחנות, שולחנות, עיצוב שולחן, table settings]}
+  - {slug: decorations, category: setting, he: עיצוב, en: decorations, synonyms: [קישוטים, פרחים, decor]}
+  - {slug: buffet, category: style, he: בופה, en: buffet, synonyms: [מזנון]}
+  - {slug: served, category: style, he: הגשה לשולחן, en: plated service, synonyms: [הגשה, plated]}
+
+menus:
+  - {id: wedding-meat-evening-he, event_type: wedding, kashrut: meat, meal_time: evening, language: he, title: "תפריט חתונה בשרי", file_url: "https://files.example/menus/wedding-meat.pdf"}
+  - {id: barmitzvah-meat-evening-he, event_type: bar_mitzvah, kashrut: meat, meal_time: evening, language: he, title: "תפריט בר מצווה – ערב", file_url: "https://files.example/menus/barmitzvah-evening.pdf"}
+  - {id: barmitzvah-dairy-morning-he, event_type: bar_mitzvah, kashrut: dairy, meal_time: morning, language: he, title: "תפריט בר מצווה – בוקר חלבי", file_url: "https://files.example/menus/barmitzvah-morning.pdf"}
+  - {id: kiddush-he, event_type: kiddush, meal_time: morning, language: he, title: "תפריט קידוש", file_url: "https://files.example/menus/kiddush.pdf"}
+  - {id: shabbat-3-meals-he, event_type: shabbat, kashrut: meat, meal_time: shabbat, language: he, title: "תפריט שבת שלוש סעודות", file_url: "https://files.example/menus/shabbat.pdf"}
+  - {id: sheva-brachot-he, event_type: sheva_brachot, kashrut: meat, meal_time: evening, language: he, title: "תפריט שבע ברכות", file_url: "https://files.example/menus/sheva-brachot.pdf"}
+  - {id: engagement-bar-he, event_type: engagement, meal_time: evening, style: bar, language: he, title: "תפריט אירוסין על בר", file_url: "https://files.example/menus/engagement-bar.pdf"}
+  - {id: wedding-meat-evening-en, event_type: wedding, kashrut: meat, meal_time: evening, language: en, title: "Wedding menu (meat)", file_url: "https://files.example/menus/wedding-meat-en.pdf"}
+
+# The ONLY source of prices. If a menu has no price here, the bot hands over to the owner.
+prices:
+  - {menu_id: shabbat-3-meals-he, price_per_person: 220, min_guests: 50}
+  - {menu_id: kiddush-he, price_per_person: 25, min_guests: 80}
+  - {menu_id: wedding-meat-evening-he, price_per_person: 260, min_guests: 150}
+  - {menu_id: wedding-meat-evening-en, price_per_person: 260, min_guests: 150}
+
+faq:
+  - id: kashrut
+    triggers: [כשרות, הכשר, איזה הכשר, בדץ, kosher, kashrut]
+    answer_he: "המטבח שלנו בהשגחה מהודרת (תעודת הכשר זמינה לפי בקשה)."
+    answer_en: "Our kitchen is under strict kosher supervision (certificate available on request)."
+  - id: tableware
+    triggers: [מפות, כלים, כלי הגשה, מלצרים, tableware, waiters]
+    answer_he: "המחיר כולל כלים חד-פעמיים איכותיים. מפות, כלים רב-פעמיים ומלצרים – בתוספת, ונשמח לפרט."
+    answer_en: "Prices include quality disposable tableware. Linens, china and waiters are available at extra cost."
+
+media:
+  - {id: img-salmon-01, kind: image, file_url: "https://files.example/media/salmon-01.jpg", tags: [salmon, fish, served, wedding], approved: true, sendable: true, quality: 5}
+  - {id: img-salmon-02, kind: image, file_url: "https://files.example/media/salmon-02.jpg", tags: [salmon, fish, buffet], approved: true, sendable: true, quality: 4}
+  - {id: img-meat-01, kind: image, file_url: "https://files.example/media/meat-01.jpg", tags: [meat_dishes, served, wedding], approved: true, sendable: true, quality: 5}
+  - {id: img-table-01, kind: image, file_url: "https://files.example/media/table-01.jpg", tags: [table_setting, decorations, wedding], approved: true, sendable: true, quality: 5}
+  - {id: img-table-02, kind: image, file_url: "https://files.example/media/table-02.jpg", tags: [table_setting, bar_mitzvah], approved: true, sendable: true, quality: 4}
+  - {id: img-barmitzvah-01, kind: image, file_url: "https://files.example/media/barmitzvah-01.jpg", tags: [bar_mitzvah, salads, buffet], approved: true, sendable: true, quality: 4}
+  - {id: img-kiddush-01, kind: image, file_url: "https://files.example/media/kiddush-01.jpg", tags: [kiddush, chulent, desserts], approved: true, sendable: true, quality: 4}
+  - {id: vid-wedding-01, kind: video, file_url: "https://files.example/media/wedding-01.mp4", tags: [wedding, decorations], approved: true, sendable: true, quality: 5}
+  # Guests' faces visible -> not sendable until the owner approves
+  - {id: img-guests-01, kind: image, file_url: "https://files.example/media/guests-01.jpg", tags: [wedding, decorations], approved: true, sendable: false, quality: 5}
+  # AI-tagged, waiting for review
+  - {id: img-pending-01, kind: image, file_url: "https://files.example/media/pending-01.jpg", tags: [salmon], approved: false, sendable: true, quality: 3}
